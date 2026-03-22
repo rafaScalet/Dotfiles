@@ -1,0 +1,15 @@
+[metadata]
+name = "tmux-shells"
+description = "Browse the available shells and open up in a tmux window"
+requirements = ["tmux"]
+
+[source]
+command = "cat /etc/shells | awk -F '/' '{print $NF}' | sort -u && echo nu"
+
+[keybindings]
+enter = "actions:open"
+
+[actions.open]
+description = "Open the selected man page in the system pager"
+command = "tmux neww -n '{0}' -S {0}"
+mode = "execute"

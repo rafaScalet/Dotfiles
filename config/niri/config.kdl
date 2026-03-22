@@ -35,7 +35,7 @@ input {
     trackpoint {
 
     }
-    focus-follows-mouse max-scroll-amount="0%"
+ // focus-follows-mouse max-scroll-amount="0%"
 }
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
@@ -117,6 +117,19 @@ animations {
 window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
+    draw-border-with-background false
+}
+window-rule {
+    match app-id="showmethekey"
+    open-floating true
+    open-focused false
+    default-floating-position x=32 y=64 relative-to="bottom-right"
+    default-column-width {
+        proportion 0.3
+    }
+    default-window-height {
+        proportion 0.1
+    }
 }
 layer-rule {
     match namespace="^noctalia-wallpaper*"
@@ -125,6 +138,9 @@ layer-rule {
 binds {
     Mod+O repeat=false {
         toggle-overview
+    }
+    Mod+B {
+        spawn-sh "noctalia-shell ipc call bar toggle"
     }
     Mod+Q {
         spawn-sh "noctalia-shell ipc call settings toggle"
@@ -502,7 +518,7 @@ binds {
     // The allow-inhibiting=false property can be applied to other binds as well,
     // which ensures niri always processes them, even when an inhibitor is active.
     Mod+Escape allow-inhibiting=false {
-        toggle-keyboard-shortcuts-inhibit
+        spawn-sh "noctalia-shell ipc call sessionMenu toggle"
     }
     // The quit action will show a confirmation dialog to avoid accidental exits.
     // Powers off the monitors. To turn them back on, do any input like

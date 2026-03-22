@@ -1,0 +1,26 @@
+[metadata]
+name = "tmux-man-pages"
+description = "Browse and preview system manual pages"
+requirements = ["apropos", "man"]
+
+[source]
+command = "apropos ."
+display = "{split:-:0}"
+
+[preview]
+command = "echo {split:-:1}"
+
+[ui]
+layout = "portrait"
+input_header = "Manual Pages"
+
+[ui.preview_panel]
+size = 20
+
+[keybindings]
+enter = "actions:open"
+
+[actions.open]
+description = "Open the selected man page in the system pager"
+command = "tmux neww -n 'man:{0}' -S man '{0}'"
+mode = "execute"

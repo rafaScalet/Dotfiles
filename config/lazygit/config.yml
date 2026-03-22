@@ -1,9 +1,8 @@
 git:
-  paging:
-    colorArg: always
-    pager: delta --dark --paging=never
+  pagers:
+    - colorArg: always
+      pager: delta --dark --paging=never
   parseEmoji: true
-
 gui:
   nerdFontsVersion: "3"
   theme:
@@ -11,7 +10,6 @@ gui:
       - cyan
     selectedLineBgColor:
       - black
-
   branchColorPatterns:
     "^(main|master|dev|develop|development|stage)$": magenta
     "^(docs|documentation)/": blue
@@ -20,7 +18,6 @@ gui:
     "^(bug|bugfix|hotfix|fix)/": red
     "^(test|testing)/": cyan
     "^(chore)/": white
-
   authorColors:
     "*": cyan
     "Rafael Scalet": magenta

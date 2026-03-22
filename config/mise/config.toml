@@ -1,15 +1,40 @@
 [tools]
-node = 'lts'
+# node = 'lts'
 bun = 'latest'
 deno = 'latest'
 java = 'lts'
 maven = 'latest'
-gradle = 'latest'
-kotlin = 'latest'
 python = 'latest'
 go = 'latest'
-"ubi:adwinying/php" = "latest"
-"ubi:composer/composer" = "latest"
+"github:adwinying/php" = "latest"
+dotnet = "latest"
+
+[[tools.lua]]
+version = 'latest'
+postinstall = """
+luarocks completion fish > $fish_complete_path[1]/luarocks.fish
+"""
+
+[[tools.node]]
+version = 'lts'
+postinstall = """
+corepack enable
+corepack prepare pnpm
+corepack prepare yarn
+corepack install -g pnpm@latest
+corepack install -g yarn@latest
+
+pnpm completion fish > $fish_complete_path[1]/pnpm.fish
+"""
+
+[[tools."github:composer/composer"]]
+version = "latest"
+postinstall = """
+set composer_dir (mise where ubi:composer/composer)
+if test -f "$composer_dir/composer.phar"
+  mv "$composer_dir/composer.phar" "$composer_dir/composer"
+end
+"""
 
 [env]
 _.file = '{{ cwd }}/.env'
@@ -66,5 +91,6 @@ idiomatic_version_file_enable_tools = ["node", "java"]
 all_compile = false
 experimental = true
 node.gpg_verify = false
+http_timeout = "60s"
+always_keep_download = true
 python.venv_stdlib = true
-python.venv_auto_create = true

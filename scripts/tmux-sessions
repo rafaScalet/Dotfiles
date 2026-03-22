@@ -1,0 +1,20 @@
+#!/usr/bin/env fish
+
+set sessions
+set current_tmux_session (tmux display-message -p '#S')
+set tmux_sessions (tmux ls -F '#S')
+set dir_sessions (ls $CDPATH | rg -ve "(:\$|^\$)" | sort -u)
+
+for session in $tmux_sessions
+    if test "$session" != "$current_tmux_session"
+        set sessions $sessions "$session *"
+    end
+end
+
+for session in $dir_sessions
+    if not contains $session $tmux_sessions
+        set sessions $sessions $session
+    end
+end
+
+printf '%s\n' $sessions

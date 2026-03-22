@@ -15,8 +15,7 @@ lazy.add({
   "mrcjkb/rustaceanvim", -- Better Config for Rust, add support for "rustup toolchain add rust-analyzer"
   "jmbuhr/otter.nvim",
   "MeanderingProgrammer/render-markdown.nvim",
-  "hsanson/usql.nvim",
-  "cenk1cenk2/jq.nvim",
+  "tpope/vim-eunuch",
   "mason-org/mason.nvim", -- Plugin to install a bunch of dev-tools, like LSPs, Formatters and Linters
   "mason-org/mason-lspconfig.nvim", -- Auto Setup of LSPs installed with mason
   "b0o/schemastore.nvim", -- A service to store schemas for markup languages, like JSON, YAML, XML, TOML and others

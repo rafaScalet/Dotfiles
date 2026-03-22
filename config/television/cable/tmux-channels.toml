@@ -1,0 +1,15 @@
+[metadata]
+name = "tmux-channels"
+description = "Open channels in tmux"
+requirements = ["tv", "tmux"]
+
+[source]
+command = "tv list-channels"
+
+[keybindings]
+enter = "actions:open"
+
+[actions.open]
+description = "Open selected channel in a new tmux window"
+command = "tmux neww -n 'tv:{}' -S tv '{}'"
+mode = "execute"

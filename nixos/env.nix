@@ -1,4 +1,5 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+{
   environment.variables = rec {
     # For some reason on NixOS 25.05 this is necessary for gnome applications
     # GSK_RENDERER = "opengl";
@@ -13,11 +14,13 @@
     DOTFILES_DIR = "$HOME/Dotfiles";
     SCRIPTS_DIR = "$DOTFILES_DIR/scripts";
 
-    MANPAGER =
-      "env BATMAN_IS_BEING_MANPAGER=yes ${pkgs.bat-extras.batman}/bin/batman --pager=less";
+    MANPAGER = "env BATMAN_IS_BEING_MANPAGER=yes batman --paging=always";
     MANROFFOPT = [ "-c" ];
 
-    CDPATH = [ "$HOME/Projects" "$HOME" ];
+    CDPATH = [
+      "$HOME/Projects"
+      "$HOME"
+    ];
 
     EDITOR = "nvim";
     VISUAL = "nvim";

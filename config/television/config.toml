@@ -1,32 +1,10 @@
-# CONFIGURATION FILE LOCATION ON YOUR SYSTEM:
-# -------------------------------------------
-# Defaults:
-# ---------
-#  Linux:   `$HOME/.config/television/config.toml`
-#  macOS:   `$HOME/.config/television/config.toml`
-#  Windows: `%APPDATA%\television\config.toml`
-#
-# XDG dirs:
-# ---------
-# You may use XDG_CONFIG_HOME if set on your system.
-# In that case, television will expect the configuration file to be in:
-# `$XDG_CONFIG_HOME/television/config.toml`
-#
-
-# General settings
-# ----------------------------------------------------------------------------
 tick_rate = 50
 default_channel = "channels"
-# History settings
-# ---------------
-# Maximum number of entries to keep in the global history (default: 100)
-# The history tracks search queries across all channels and sessions
-# Set to 0 to disable history functionality entirely
 history_size = 200
 # Whether to use global history (default: false)
 # When true: history navigation shows entries from all channels
 # When false: history navigation is scoped to the current channel
-global_history = false
+global_history = true
 
 [ui]
 # How much space to allocate for the UI (in percentage of the screen)
@@ -54,7 +32,7 @@ theme = "catppuccin"
 # Where to place the input bar in the UI (top or bottom)
 position = "top"
 # The input prompt string (defaults to ">" if not specified)
-prompt = ">"
+prompt = "➜"
 # header = "{}"
 # padding = {"left": 0, "right": 0, "top": 0, "bottom": 0}
 border_type = "rounded" # https://docs.rs/ratatui/latest/ratatui/widgets/block/enum.BorderType.html#variants
@@ -147,6 +125,8 @@ enter = "confirm_selection"
 # --------------------
 pagedown = "scroll_preview_half_page_down"
 pageup = "scroll_preview_half_page_up"
+ctrl-b = "scroll_preview_half_page_up"
+ctrl-f = "scroll_preview_half_page_down"
 
 # Data operations
 # --------------
@@ -258,4 +238,4 @@ fallback_channel = "files"
 "smart_autocomplete" = "ctrl-b"
 # controls which keybinding should trigger tv
 # for command history
-"command_history" = "ctrl-r"
+"command_history" = "ctrl-t"

@@ -44,9 +44,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { self, ... }@inputs:
-    let system = "x86_64-linux";
-    in with inputs; {
+  outputs =
+    { self, ... }@inputs:
+    let
+      system = "x86_64-linux";
+    in
+    with inputs;
+    {
       nixosConfigurations.nix-btw = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs system self; };
@@ -72,8 +76,10 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.users.scalet.imports =
-              [ ./nixos/home.nix catppuccin.homeModules.catppuccin ];
+            home-manager.users.scalet.imports = [
+              ./nixos/home.nix
+              catppuccin.homeModules.catppuccin
+            ];
           }
         ];
       };

@@ -6,10 +6,12 @@ local picker = require("snacks.picker")
 local otter = require("otter")
 
 mason.add({
-  -- "awk-language-server",
+  "awk-language-server",
   "bash-language-server",
   "biome",
   "cspell-lsp",
+  "clangd",
+  "csharp-language-server",
   "css-lsp",
   "css-variables-language-server",
   "dockerfile-language-server",
@@ -23,6 +25,7 @@ mason.add({
   "lua-language-server",
   "markdown-oxide",
   "nxls",
+  -- "omnisharp",
   "prisma-language-server",
   "pyright",
   "tailwindcss-language-server",
@@ -113,7 +116,7 @@ vim.lsp.config("ts_ls", {
 vim.lsp.enable({
   "denols",
   "nixd",
-  "nushel",
+  "nushell",
 })
 
 mason.lsp({ exclude = { "stylua" } })

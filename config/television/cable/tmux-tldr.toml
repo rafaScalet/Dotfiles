@@ -1,0 +1,15 @@
+[metadata]
+name = "tmux-tldr"
+description = "Browse and preview system manual pages"
+requirements = ["tldr"]
+
+[source]
+command = "tldr --list"
+
+[keybindings]
+enter = "actions:open"
+
+[actions.open]
+description = "Open the selected man page in the system pager"
+command = """tmux neww -n 'tldr:{0}' -S "tldr --color always '{0}' | less""""
+mode = "execute"

@@ -1,0 +1,26 @@
+[metadata]
+name = "tmux-session-manager"
+description = "Teste"
+requirements = ["tmux", "tmux-sessions"]
+
+[source]
+command = "tmux-sessions"
+
+[keybindings]
+enter = "actions:attach"
+
+[ui]
+input_bar_position = "bottom"
+input_header = "Search files:"
+input_prompt = ">> "
+
+[actions.attach]
+description = "Attach to the selected session"
+command = """
+if not tmux has-session -t {0} 2>/dev/null
+    tmux new-session -d -s {0} -c (fd {0} ~ -1 -d 2 --type directory)
+end
+
+tmux switch-client -t {0}
+"""
+mode = "execute"

@@ -4,7 +4,6 @@ set subcommands
 set command
 set node_package_manager
 set repls "node node" "deno deno" "bun bun repl" "python python" "nix nh os repl" "rust evcxr" "java jshell" "php php -a"
-set cmds ls la tokei tree
 
 if test -e "Cargo.toml" -o -e "Cargo.lock"
     set subcommands (
@@ -126,9 +125,9 @@ set subcommands $subcommands (
         set r (string split -m 1 " " $repl)
         echo "repl:$r[1] $r[1] repl using the '$r[2]' command"
     end
-    for cmd in $cmds
-        echo "cmd:$cmd $(type $cmd)"
-    end
+    # for cmd in $cmds
+    #     echo "cmd:$cmd $(type $cmd)"
+    # end
 )
 
 set selected (

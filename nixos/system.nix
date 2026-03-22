@@ -1,5 +1,10 @@
 # This is the configuration.nix, the name system.nix is just to be beauty
-{ pkgs, inputs, config, ... }:
+{
+  pkgs,
+  inputs,
+  config,
+  ...
+}:
 let
   theme-name = "Catppuccin-GTK-Dark";
   theme-package = pkgs.magnetic-catppuccin-gtk;
@@ -12,14 +17,33 @@ let
     gtk-icon-theme-name = ${icon-theme-name}
     gtk-theme-name = ${theme-name}
   '';
-in {
+in
+{
   imports = [ ./hardware-configuration.nix ];
 
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+      "pipe-operators"
+    ];
     use-xdg-base-directories = true;
     auto-optimise-store = true;
     trusted-users = [ "scalet" ];
+    substituters = [
+      "https://cache.nixos.org"
+      "https://catppuccin.cachix.org"
+      "https://let-cache.cachix.org"
+      "https://nix-community.cachix.org"
+      "https://ezkea.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "let-cache.cachix.org-1:gNStVRzUcXikRDiaVP9G4Rsxwd6ccSmAFUFjumdSyeY="
+      "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU="
+    ];
   };
 
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
@@ -103,10 +127,15 @@ in {
 
   i18n = {
     defaultLocale = "pt_BR.UTF-8";
-    extraLocales = [ "en_US.UTF-8/UTF-8" "pt_BR.UTF-8/UTF-8" ];
+    extraLocales = [
+      "en_US.UTF-8/UTF-8"
+      "pt_BR.UTF-8/UTF-8"
+    ];
   };
 
-  console = { keyMap = "br-abnt2"; };
+  console = {
+    keyMap = "br-abnt2";
+  };
 
   fonts = {
     packages = with pkgs; [
@@ -142,7 +171,7 @@ in {
 
   services.openssh.enable = true;
 
-  services.fwupd.enable = true;
+  # services.fwupd.enable = true;
 
   services.pipewire = {
     enable = true;
@@ -179,7 +208,6 @@ in {
     fish.enable = true;
     git.enable = true;
     lazygit.enable = true;
-    nix-ld.enable = true;
     tmux.enable = true;
     localsend.enable = true;
     virt-manager.enable = true;
@@ -197,8 +225,7 @@ in {
       ExtensionSettings = {
         "{f6d05f0c-39a8-5c4d-96dd-4852202a8244}" = {
           installation_mode = "force_installed";
-          install_url =
-            "https://github.com/catppuccin/thunderbird/raw/refs/heads/main/themes/mocha/mocha-blue.xpi";
+          install_url = "https://github.com/catppuccin/thunderbird/raw/refs/heads/main/themes/mocha/mocha-blue.xpi";
         };
       };
     };
@@ -259,22 +286,23 @@ in {
 
   programs.vscode = {
     enable = true;
-    package = pkgs.vscodium;
+    package = pkgs.vscodium-fhs;
   };
 
   programs.nixcord = {
     enable = true;
     user = "scalet"; # Needed for system-level config
     quickCss = # css
-      ''
-        @import url("https://catppuccin.github.io/discord/dist/catppuccin-mocha-blue.theme.css");'';
+      ''@import url("https://catppuccin.github.io/discord/dist/catppuccin-mocha-blue.theme.css");'';
     config = {
       useQuickCss = true;
       frameless = true;
     };
   };
 
-  programs.steam = { enable = true; };
+  programs.steam = {
+    enable = true;
+  };
 
   hardware.graphics = {
     enable = true;
@@ -303,10 +331,8 @@ in {
     fragments
     fuzzel
     fzf
-    gcc
     gdu
     gh
-    glibc
     swaybg
     glow
     qs
@@ -338,7 +364,7 @@ in {
     tlrc
     tokei
     topgrade
-    trash-cli
+    trash-cli # or trashy
     tree-sitter
     treefmt
     units
@@ -346,6 +372,14 @@ in {
     usql
     wget
     wl-clipboard
+    wlsunset
+    # wl-clicker
+    # wl-kbptr
+    # wl-color-picker
+    # wlrctl
+    # wlr-which-key
+    claude-code
+    # pastel
     cliphist
     wtype
     xdg-ninja
@@ -370,11 +404,34 @@ in {
     jqp
     fastgron
     kdePackages.kdenlive
-    kdePackages.dolphin
+    kdePackages.qttools
     theme-package
     icon-theme-package
     catppuccin-kvantum
+    catppuccin-qt5ct
+    ferdium
+    gcc
+    gnumake
+    birdtray
+    showmethekey
+    diffnav
+    fishPlugins.fishbang
   ];
+
+  programs.kdeconnect.enable = true;
+
+  programs.wshowkeys.enable = true;
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      openssl
+      icu
+      curl
+    ];
+  };
 
   environment = {
     etc = {
@@ -398,16 +455,18 @@ in {
       enable = true;
       profiles = {
         user = {
-          databases = [{
-            lockAll = false;
-            settings = {
-              "org/gnome/desktop/interface" = {
-                gtk-theme = theme-name;
-                icon-theme = icon-theme-name;
-                color-scheme = "prefer-dark";
+          databases = [
+            {
+              lockAll = false;
+              settings = {
+                "org/gnome/desktop/interface" = {
+                  gtk-theme = theme-name;
+                  icon-theme = icon-theme-name;
+                  color-scheme = "prefer-dark";
+                };
               };
-            };
-          }];
+            }
+          ];
         };
       };
     };
