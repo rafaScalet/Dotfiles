@@ -4,6 +4,7 @@
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
+
     plymouth.enable = true;
   };
 
@@ -11,7 +12,6 @@
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
-    auto-optimise-store = true;
     trusted-users = [ "scalet" ];
   };
 
@@ -41,28 +41,20 @@
 
   services.openssh.enable = true;
 
+  services.upower.enable = true;
+
+  services.power-profiles-daemon.enable = true;
+
   users.users.scalet = {
     isNormalUser = true;
     description = "Rafael Scalet de Lima";
-    extraGroups = [ "wheel" "video" "audio" "inputs" "disk" "networkmanager" ];
+    extraGroups = [ "wheel" "video" "audio" "input" "disk" "networkmanager" ];
+    shell = pkgs.fish;
     hashedPassword =
       "$y$j9T$JsOBDwIjHYVI6ca7HGznT1$6tuhxbT1Ip6c31s/T2URx894FeyH4xEj199N4K85M38";
   };
 
-  xdg = {
-    terminal-exec.enable = true;
-    portal = {
-      enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-      config = { common = { default = [ "gtk" ]; }; };
-    };
-  };
-
-  programs.firefox.enable = true;
-
   programs.niri.enable = true;
-
-  programs.git.enable = true;
 
   programs.neovim = {
     enable = true;
@@ -83,6 +75,7 @@
     nirius
     xwayland-satellite
     kitty
+    brave
   ];
 
   services.greetd = {
