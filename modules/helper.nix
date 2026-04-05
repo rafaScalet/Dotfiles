@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   programs.nh = {
     enable = true;
     flake = "/home/scalet/Dotfiles";
@@ -19,4 +25,9 @@
       curl
     ];
   };
+
+  environment.systemPackages = with pkgs; [
+    gcc
+    glibc
+  ];
 }

@@ -1,0 +1,25 @@
+[tools]
+java = 'lts'
+maven = 'latest'
+
+[tasks."java:execute"]
+description = 'Run a simple java project'
+run = 'java -cp dist {{arg(name="class-name")}}'
+usage = 'arg "class-name" default="Main"'
+depends = ['java:build']
+
+[tasks."java:build"]
+description = 'Builds a simple java project'
+run = 'javac -d dist $(find src -name "*.java")'
+
+[tasks."jar:build"]
+run = 'jar cfm "$(basename "$PWD").jar" "$(find -iname manifest.mf)" -C dist .'
+description = 'generates a .jar file for a simple java project'
+
+[tasks."jar:execute"]
+run = 'java -jar "$(basename "$PWD")".jar'
+description = 'Execute the jar file for a simple java project'
+depends = ['jar:build']
+
+[settings]
+idiomatic_version_file_enable_tools = ["java"]

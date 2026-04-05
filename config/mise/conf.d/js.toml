@@ -1,0 +1,17 @@
+[tools]
+bun = 'latest'
+deno = 'latest'
+
+[[tools.node]]
+version = 'lts'
+postinstall = """
+corepack enable
+corepack prepare pnpm
+corepack prepare yarn
+corepack install -g pnpm@latest
+corepack install -g yarn@latest
+"""
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+node.gpg_verify = false

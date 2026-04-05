@@ -1,5 +1,19 @@
-{ pkgs, host, ... }: {
-  imports = [ ./hardware-configuration.nix ];
+{
+  pkgs,
+  host,
+  inputs,
+  ...
+}:
+{
+  imports = [
+    ./hardware-configuration.nix
+    inputs.home-manager.nixosModules.default
+  ];
+
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+  home-manager.backupFileExtension = "backup";
+  home-manager.users.scalet.home.stateVersion = "25.05";
 
   boot = {
     loader.systemd-boot.enable = true;
@@ -11,7 +25,11 @@
   nixpkgs.config.allowUnfree = true;
 
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+      "pipe-operators"
+    ];
     trusted-users = [ "scalet" ];
   };
 
@@ -27,7 +45,10 @@
 
   i18n = {
     defaultLocale = "pt_BR.UTF-8";
-    extraLocales = [ "en_US.UTF-8/UTF-8" "pt_BR.UTF-8/UTF-8" ];
+    extraLocales = [
+      "en_US.UTF-8/UTF-8"
+      "pt_BR.UTF-8/UTF-8"
+    ];
   };
 
   console.keyMap = "br-abnt2";
@@ -48,10 +69,15 @@
   users.users.scalet = {
     isNormalUser = true;
     description = "Rafael Scalet de Lima";
-    extraGroups = [ "wheel" "video" "audio" "input" "disk" "networkmanager" ];
-    shell = pkgs.fish;
-    hashedPassword =
-      "$y$j9T$JsOBDwIjHYVI6ca7HGznT1$6tuhxbT1Ip6c31s/T2URx894FeyH4xEj199N4K85M38";
+    extraGroups = [
+      "wheel"
+      "video"
+      "audio"
+      "input"
+      "disk"
+      "networkmanager"
+    ];
+    hashedPassword = "$y$j9T$JsOBDwIjHYVI6ca7HGznT1$6tuhxbT1Ip6c31s/T2URx894FeyH4xEj199N4K85M38";
   };
 
   programs.niri.enable = true;
@@ -70,13 +96,17 @@
   };
 
   environment.systemPackages = with pkgs; [
-    alacritty
-    fuzzel
     nirius
     xwayland-satellite
     kitty
     brave
+    nautilus
+    evtest
+    wl-clipboard
+    brightnessctl
   ];
+
+  hardware.bluetooth.enable = true;
 
   services.greetd = {
     enable = true;

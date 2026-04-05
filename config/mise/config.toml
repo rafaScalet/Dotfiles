@@ -1,0 +1,5 @@
+[settings]
+all_compile = false
+experimental = true
+http_timeout = "60s"
+always_keep_download = true
