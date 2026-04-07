@@ -1,0 +1,26 @@
+[metadata]
+name = "tmux-session-manager"
+description = "Session manager for tmux using sesh"
+requirements = ["sesh", "tmux"]
+
+[source]
+command = "sesh list --icons --hide-attached --hide-duplicates"
+ansi = true
+output = "{strip_ansi|split: :1..|join: }"
+
+[ui.input_bar]
+header = "Tmux Session Manager"
+
+[keybindings]
+enter = "actions:connect"
+ctrl-d = [ "actions:kill_session", "reload_source" ]
+
+[actions.connect]
+description = "Connect to selected session"
+command = "sesh connect '{strip_ansi|split: :1..|join: }'"
+mode = "execute"
+
+[actions.kill_session]
+description = "Kill selected tmux session (press Ctrl+r to reload)"
+command = "tmux kill-session -t '{strip_ansi|split: :1..|join: }'"
+mode = "fork"

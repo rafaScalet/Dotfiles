@@ -88,6 +88,8 @@
     vimAlias = true;
   };
 
+  programs.bat.enable = true;
+
   programs.mtr.enable = true;
 
   programs.gnupg.agent = {
@@ -104,6 +106,10 @@
     evtest
     wl-clipboard
     brightnessctl
+    fd
+    ripgrep
+    ripgrep-all
+    tlrc
   ];
 
   hardware.bluetooth.enable = true;
