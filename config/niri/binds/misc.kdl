@@ -1,0 +1,17 @@
+binds {
+    Mod+O repeat=false {
+        toggle-overview
+    }
+    Mod+Shift+W {
+        show-hotkey-overlay
+    }
+    Mod+Backspace repeat=false {
+        close-window
+    }
+    Mod+F {
+        maximize-column
+    }
+    Mod+W {
+        toggle-column-tabbed-display
+    }
+}

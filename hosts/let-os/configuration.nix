@@ -80,8 +80,6 @@
     hashedPassword = "$y$j9T$JsOBDwIjHYVI6ca7HGznT1$6tuhxbT1Ip6c31s/T2URx894FeyH4xEj199N4K85M38";
   };
 
-  programs.niri.enable = true;
-
   programs.neovim = {
     enable = true;
     viAlias = true;
@@ -98,8 +96,8 @@
   };
 
   environment.systemPackages = with pkgs; [
-    nirius
-    xwayland-satellite
+    wev
+    bibata-cursors
     kitty
     brave
     nautilus
@@ -110,6 +108,7 @@
     ripgrep
     ripgrep-all
     tlrc
+    bottom
   ];
 
   hardware.bluetooth.enable = true;

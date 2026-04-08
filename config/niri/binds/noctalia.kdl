@@ -1,0 +1,17 @@
+binds {
+    Mod+B hotkey-overlay-title="Toggle Shell" {
+        spawn-sh "noctalia-shell ipc call bar toggle"
+    }
+    Mod+Q hotkey-overlay-title="Noctalia Settings" {
+        spawn-sh "noctalia-shell ipc call settings toggle"
+    }
+    Mod+Space hotkey-overlay-title="Launcher" {
+        spawn-sh "noctalia-shell ipc call launcher toggle"
+    }
+    Mod+Escape allow-inhibiting=false hotkey-overlay-title="Power menu" {
+        spawn-sh "noctalia-shell ipc call sessionMenu toggle"
+    }
+    Mod+Shift+Q hotkey-overlay-title="Toggle Show Keys" {
+	spawn-sh "noctalia-shell ipc call plugin:show-keys toggle"
+    }
+}

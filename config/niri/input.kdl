@@ -1,0 +1,21 @@
+input {
+    keyboard {
+        repeat-rate 35
+        repeat-delay 200
+        xkb {
+	    options "grp:alt_shift_toggle,compose:rctrl,ctrl:nocaps"
+	    layout "br,us"
+        }
+        numlock
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    mouse {
+
+    }
+    trackpoint {
+
+    }
+}

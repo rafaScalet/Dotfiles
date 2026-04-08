@@ -1,6 +1,9 @@
 [tools]
 python = 'latest'
 
+[env]
+_.source = "{{ cwd }}/.venv/bin/activate"
+
 [tasks."python:venv"]
 description = 'create a python virtual environment'
 run = 'python -m venv {{arg(name="dir-name")}}'

@@ -12,6 +12,9 @@ corepack install -g pnpm@latest
 corepack install -g yarn@latest
 """
 
+[env]
+_.path = "{{ cwd }}/node_modules/.bin"
+
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
 node.gpg_verify = false
