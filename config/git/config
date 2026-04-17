@@ -1,0 +1,50 @@
+# -*- mode: gitconfig; -*-
+# vim: set filetype=gitconfig:
+[user]
+  name = Rafael Scalet
+  email = rafaelscalet2018@gmail.com
+  signingKey = ~/.ssh/id_ed25519.pub
+[init]
+  defaultBranch = main
+[include]
+  path = alias.gitconfig
+  path = delta.gitconfig
+[core]
+  pager = emojify | delta
+  editor = nvim
+  preloadIndex = true
+[clean]
+  requireForce = false
+[url "git@github.com:rafaScalet/"]
+  insteadOf = "rs:"
+[url "git@github.com:"]
+  insteadOf = "gh:"
+[url "https://github.com/"]
+  insteadOf = "hgh:"
+[url "https://aur.archlinux.org/"]
+  insteadOf = "aur:"
+[url "git@github.com:catppuccin/"]
+  insteadOf = "cat:"
+[url "git@github.com:RenatoLuizCardoso/FATEC-Itu-AMS-ADS-ProjetoIntegrador-2025-"]
+  insteadOf = "pi:"
+[interactive]
+  diffFilter = delta --color-only
+[merge]
+  conflictStyle = zdiff3
+  tool = nvimdiff2
+[status]
+  showStash = true
+  showUntrackedFiles = all
+[diff]
+  context = 3
+  renames = copies
+  interHunkContext = 10
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.gitallowed
+[commit]
+  gpgsign = true
+  verbose = true
+[delta]
+  features = catppuccin

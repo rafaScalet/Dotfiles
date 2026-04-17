@@ -1,0 +1,25 @@
+[metadata]
+name = "tmux-url"
+description = "Pick URLs from tmux pane"
+requirements = ["tmux", "xre"]
+
+[source]
+command = """
+tmux capture-pane -J -p -e | xre -n --strip-ansi \
+  -e '(https?|ftp|file):/?//[-A-Za-z0-9+&@#/%?=~_|!:,.;]*[-A-Za-z0-9+&@#/%=~_|]' \
+  -e 'git@([^:]+):(.+)\\.git' -r 'https://$1/$2' \
+  -e '(www\\.\\S+)' -r 'https://$1' \
+  -e '(github|gitlab):([^/]+)/([^/]+)/([A-Za-z0-9._-]+)' -r 'https://$1.com/$2/$3/tree/$4' \
+  -e '(github|gitlab):([^/]+)/([A-Za-z0-9._-]+)' -r 'https://$1.com/$2/$3'
+"""
+
+[keybindings]
+enter = "actions:open"
+
+[ui.input_bar]
+header = "Select a URL"
+
+[actions.open]
+description = "Open URL in browser"
+command = "xdg-open '{split:\\::1..}'"
+mode = "execute"

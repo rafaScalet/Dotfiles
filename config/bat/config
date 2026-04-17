@@ -1,0 +1,7 @@
+--style=numbers,changes
+--theme-dark "Catppuccin Mocha"
+--theme-light "Catppuccin Latte"
+--map-syntax='**/*git/config:Git Config'
+--map-syntax='deno.lock:JSON'
+--map-syntax='bun.lock:JSON'
+--map-syntax='*.dconf:TOML'

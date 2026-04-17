@@ -80,14 +80,6 @@
     hashedPassword = "$y$j9T$JsOBDwIjHYVI6ca7HGznT1$6tuhxbT1Ip6c31s/T2URx894FeyH4xEj199N4K85M38";
   };
 
-  programs.neovim = {
-    enable = true;
-    viAlias = true;
-    vimAlias = true;
-  };
-
-  programs.bat.enable = true;
-
   programs.mtr.enable = true;
 
   programs.gnupg.agent = {
@@ -100,7 +92,6 @@
     bibata-cursors
     kitty
     brave
-    nautilus
     evtest
     wl-clipboard
     brightnessctl
@@ -109,9 +100,14 @@
     ripgrep-all
     tlrc
     bottom
+    unzip
+    atuin
+    trash-cli
   ];
 
   hardware.bluetooth.enable = true;
+
+  services.atuin.enable = true;
 
   services.greetd = {
     enable = true;

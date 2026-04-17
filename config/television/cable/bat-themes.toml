@@ -1,0 +1,10 @@
+[metadata]
+name = "bat-themes"
+description = "Display and preview bat themes"
+requirements = ["bat"]
+
+[source]
+command = "bat --list-themes"
+
+[preview]
+command = "bat -p --color always --theme '{}' ~/.config/television/cable/bat-themes.toml"

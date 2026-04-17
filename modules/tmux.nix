@@ -44,28 +44,49 @@ let
 
     cargoHash = "sha256-3GASZJEaF14ZSM8w4BQEi/jCBxfAevsFeFBayKFnoaM=";
   };
+
+  xre = pkgs.rustPlatform.buildRustPackage rec {
+    pname = "xre";
+    version = "0.1.1";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "wfxr";
+      repo = "xre";
+      rev = "c701d5e19d4e1f6e29f7ddb578528e885e1f4579";
+      hash = "sha256-auK7A99QdIJehj0tsM2WH/QEcNktZddoG86zwXD4g4Q=";
+    };
+
+    cargoHash = "sha256-ZgPMMUc5nGJMDY3q3n+37Nv0kjRIARooHG2RxWI3o88=";
+  };
 in
 {
   imports = [ inputs.home-manager.nixosModules.default ];
 
   programs.tmux.enable = true;
 
-  # bash
-  programs.bash.interactiveShellInit = ''
-    if [ -z "$TMUX" ] && [ -n "$DISPLAY" ]; then
-      sesh connect Default
-    fi   
-  '';
+  programs.bash.interactiveShellInit = # bash
+    ''
+      if [ -z "$TMUX" ] && [ -n "$DISPLAY" ]; then
+        sesh connect Default
+      fi   
+    '';
 
   environment.systemPackages = with pkgs; [
-    sesh          # a cool session manager for tmux, basically what I do with shell script
-    zoxide        # dependecy of sesh, I don't use zoxide at all
-    tpack         # a better plugin manager for tmux
+    sesh # a cool session manager for tmux, basically what I do with shell script
+    zoxide # dependecy of sesh, I don't use zoxide at all
+    tpack # a better plugin manager for tmux
     tmux-snaglord # copy commands outputs within tmux
+    xre # cool regex manipulation tool, i don't know why it was there
   ];
 
-  home-manager.users.scalet.xdg.configFile."tmux" = {
-    source = ../config/tmux;
-    recursive = true;
+  home-manager.users.scalet.xdg.configFile = {
+    "tmux" = {
+      source = ../config/tmux;
+      recursive = true;
+    };
+    "sesh" = {
+      source = ../config/sesh;
+      recursive = true;
+    };
   };
 }

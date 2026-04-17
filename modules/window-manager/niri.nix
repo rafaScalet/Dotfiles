@@ -1,4 +1,11 @@
-{ pkgs, config, lib, inputs, ... }: {
+{
+  pkgs,
+  config,
+  lib,
+  inputs,
+  ...
+}:
+{
   imports = [ inputs.home-manager.nixosModules.default ];
 
   programs.niri.enable = true;
