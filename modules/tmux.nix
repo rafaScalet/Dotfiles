@@ -1,12 +1,10 @@
 {
   pkgs,
-  config,
-  lib,
   inputs,
   ...
 }:
 let
-  tpack = pkgs.buildGoModule rec {
+  tpack = pkgs.buildGoModule {
     pname = "tpack";
     version = "0.8.2";
 
@@ -31,7 +29,7 @@ let
     '';
   };
 
-  tmux-snaglord = pkgs.rustPlatform.buildRustPackage rec {
+  tmux-snaglord = pkgs.rustPlatform.buildRustPackage {
     pname = "tmux-snaglord";
     version = "0.1.5";
 
@@ -45,7 +43,7 @@ let
     cargoHash = "sha256-3GASZJEaF14ZSM8w4BQEi/jCBxfAevsFeFBayKFnoaM=";
   };
 
-  xre = pkgs.rustPlatform.buildRustPackage rec {
+  xre = pkgs.rustPlatform.buildRustPackage {
     pname = "xre";
     version = "0.1.1";
 
@@ -64,12 +62,11 @@ in
 
   programs.tmux.enable = true;
 
-  programs.bash.interactiveShellInit = # bash
-    ''
-      if [ -z "$TMUX" ] && [ -n "$DISPLAY" ]; then
-        sesh connect Default
-      fi   
-    '';
+  programs.bash.interactiveShellInit = /* bash */ ''
+    if [ -z "$TMUX" ] && [ -n "$DISPLAY" ]; then
+      sesh connect Default
+    fi   
+  '';
 
   environment.systemPackages = with pkgs; [
     sesh # a cool session manager for tmux, basically what I do with shell script

@@ -9,6 +9,7 @@ local ai = require("mini.ai")
 local move = require("mini.move")
 local pairs = require("mini.pairs")
 local surround = require("mini.surround")
+local basics = require("mini.basics")
 local textcase = require("textcase")
 
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -32,6 +33,8 @@ ai.setup({
 move.setup({})
 
 pairs.setup({})
+
+basics.setup({})
 
 surround.setup({
   -- stylua: ignore start

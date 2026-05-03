@@ -9,7 +9,17 @@ local mason = require("utils.mason")
 local conform = require("conform")
 
 mason.add({
+  "biome",
+  "black",
+  "google-java-format",
+  "isort",
+  "kdlfmt",
+  "nginx-config-formatter",
+  "nixfmt",
+  "shfmt",
   "stylua",
+  "taplo",
+  "xmlformatter",
 })
 
 conform.setup({

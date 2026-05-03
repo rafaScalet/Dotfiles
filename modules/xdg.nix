@@ -1,10 +1,11 @@
 {
   pkgs,
-  lib,
-  config,
+  inputs,
   ...
 }:
 {
+  imports = [ inputs.home-manager.nixosModules.default ];
+
   environment.sessionVariables = rec {
     XDG_CACHE_HOME = "$HOME/.cache";
     XDG_CONFIG_HOME = "$HOME/.config";
@@ -35,4 +36,14 @@
     xdg-utils
     xdg-ninja
   ];
+
+  home-manager.users.scalet.xdg = {
+    enable = true;
+
+    userDirs = {
+      enable = true;
+      setSessionVariables = true;
+      createDirectories = true;
+    };
+  };
 }

@@ -1,0 +1,10 @@
+[metadata]
+name = "noctalia-ipc"
+description = "Display noctalia ipc commands"
+requirements = ["noctalia-shell"]
+
+[source]
+command = "noctalia-shell ipc show | sed -nE '/target/s/.*target\\s+([[:alnum:]_:]+).*/\\1/p' | sort"
+
+[preview]
+command = "noctalia-shell ipc show | awk '/^target / {flag = ($2 == \"{}\")} flag && /function/'"

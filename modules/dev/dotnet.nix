@@ -27,7 +27,13 @@ in
 
   environment.variables = rec {
     DOTNET_ROOT = "$XDG_DATA_HOME/dotnet";
+    DOTNET_INSTALL_DIR = DOTNET_ROOT;
+    DOTNET_CLI_HOME = DOTNET_ROOT;
     DOTNET_SKIP_FIRST_TIME_EXPERIENCE = 1;
     DOTNET_CLI_TELEMETRY_OPTOUT = 1;
   };
+
+  environment.extraInit = /* bash */ ''
+    export PATH="$PATH:$DOTNET_ROOT"
+  '';
 }

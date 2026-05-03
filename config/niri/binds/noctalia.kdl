@@ -14,4 +14,10 @@ binds {
   Mod+Shift+Q hotkey-overlay-title="Toggle Show Keys" {
     spawn-sh "noctalia-shell ipc call plugin:show-keys toggle"
   }
+  Ctrl+Mod+Space {
+    spawn-sh "noctalia-shell ipc call plugin:dmenu showItems \"$(sesh list -d)\" '{\"callbackCmd\":\"sesh connect -s {} && nirius focus-or-spawn --app-id kitty kitty\"}'"
+  }
+  Mod+C {
+    spawn-sh "noctalia-shell ipc call plugin:noctalia-calculator toggle"
+  }
 }

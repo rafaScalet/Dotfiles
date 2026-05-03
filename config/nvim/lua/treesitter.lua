@@ -27,6 +27,7 @@ textobject.swap = require("nvim-treesitter-textobjects.swap")
 treesitter.install({
   "awk",
   "bash",
+  "comment",
   "css",
   "diff",
   "git_rebase",

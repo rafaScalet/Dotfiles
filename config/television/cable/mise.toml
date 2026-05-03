@@ -1,0 +1,17 @@
+[metadata]
+name = "mise"
+description = "Display tools that can be installed with mise"
+requirements = ["mise"]
+
+[source]
+command = "mise search"
+display = "{split: :0}"
+
+[preview]
+command = "echo \"{split: :1..}\" | sed 's/^[[:space:]]*//'"
+
+[ui]
+layout = "portrait"
+
+[ui.preview_panel]
+size = 10

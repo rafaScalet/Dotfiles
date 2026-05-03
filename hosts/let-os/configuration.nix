@@ -31,6 +31,7 @@
       "pipe-operators"
     ];
     trusted-users = [ "scalet" ];
+    use-xdg-base-directories = true;
   };
 
   networking = {
@@ -52,6 +53,8 @@
   };
 
   console.keyMap = "br-abnt2";
+
+  nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
 
   services.pipewire = {
     enable = true;
@@ -89,7 +92,6 @@
 
   environment.systemPackages = with pkgs; [
     wev
-    bibata-cursors
     kitty
     brave
     evtest
@@ -103,29 +105,16 @@
     unzip
     atuin
     trash-cli
+    obsidian
+    planify
+    resources
+    cliphist
+    nixd
   ];
 
   hardware.bluetooth.enable = true;
 
   services.atuin.enable = true;
-
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-        command = # bash
-          ''
-            ${pkgs.tuigreet}/bin/tuigreet \
-              --asterisks \
-              --remember \
-              --remember-user-session \
-              --time \
-              --cmd niri-session
-          '';
-        user = "greeter";
-      };
-    };
-  };
 
   system.stateVersion = "25.11";
 }

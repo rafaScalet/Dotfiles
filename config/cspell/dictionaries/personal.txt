@@ -1,0 +1,13 @@
+ansi
+catppuccin
+easycoast
+fatec
+nixos
+nixpkgs
+pkgs
+postgre
+postgres
+postgresql
+rafa
+rafascalet
+scalet

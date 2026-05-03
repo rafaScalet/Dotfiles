@@ -4,7 +4,6 @@ include "binds/misc.kdl"
 include "binds/noctalia.kdl"
 include "binds/move.kdl"
 include "input.kdl"
-
 prefer-no-csd
 gestures {
     hot-corners {
@@ -45,10 +44,12 @@ cursor {
 }
 spawn-at-startup "noctalia-shell"
 spawn-at-startup "niriusd"
+spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
+spawn-at-startup "bash" "-c" "wl-paste --type image --watch cliphist store &"
 hotkey-overlay {
     skip-at-startup
 }
-screenshot-path "~/Pictures/Screenshots/screenshot-from-%Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/screenshot-from-%d-%m-%Y:%H-%M-%S.png"
 animations {
     slowdown 1.75
 }
@@ -61,3 +62,4 @@ layer-rule {
     match namespace="^noctalia-wallpaper*"
     place-within-backdrop true
 }
+
