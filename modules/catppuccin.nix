@@ -21,6 +21,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    catppuccin-catwalk
     catppuccin-whiskers
     catppuccinifier-gui
   ];

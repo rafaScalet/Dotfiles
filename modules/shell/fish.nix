@@ -1,5 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
+  imports = [ inputs.home-manager.nixosModules.default ];
+
   programs.fish = {
     enable = true;
     useBabelfish = true;
@@ -14,4 +16,9 @@
       puffer
     ]
     ++ [ pkgs.babelfish ];
+
+  home-manager.users.scalet.xdg.configFile.fish = {
+    source = ../../config/fish;
+    recursive = true;
+  };
 }

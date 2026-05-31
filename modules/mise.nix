@@ -1,7 +1,5 @@
 {
   pkgs,
-  lib,
-  config,
   inputs,
   ...
 }:
@@ -16,4 +14,8 @@
     source = ../config/mise;
     recursive = true;
   };
+
+  programs.bash.interactiveShellInit = /* bash */ ''
+    eval "$(mise activate bash)"
+  '';
 }

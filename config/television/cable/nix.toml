@@ -7,3 +7,9 @@ command = "nix-search-tv print"
 
 [preview]
 command = "nix-search-tv preview {}"
+
+[actions.source]
+command = "nix-search-tv source {} | xargs xdg-open"
+
+[keybindings]
+ctrl-s = "actions:source"

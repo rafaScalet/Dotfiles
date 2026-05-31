@@ -9,7 +9,7 @@
     "density": "default",
     "enableClipPreview": true,
     "enableClipboardChips": true,
-    "enableClipboardHistory": false,
+    "enableClipboardHistory": true,
     "enableClipboardSmartIcons": true,
     "enableSessionSearch": true,
     "enableSettingsSearch": true,
@@ -222,6 +222,23 @@
           "id": "plugin:timer"
         },
         {
+          "commandPrefix": "fx",
+          "defaultSettings": {
+            "refreshInterval": 60,
+            "sourceCurrency": "USD",
+            "targetCurrency": "EUR",
+            "widgetDisplayMode": "icon"
+          },
+          "id": "plugin:currency-exchange"
+        },
+        {
+          "defaultSettings": {
+            "precision": 8,
+            "showBarValue": true
+          },
+          "id": "plugin:noctalia-calculator"
+        },
+        {
           "displayMode": "forceOpen",
           "iconColor": "none",
           "id": "KeyboardLayout",
@@ -357,7 +374,12 @@
     "pinnedApps": [
       "kitty",
       "brave-browser",
+      "obsidian",
       "org.gnome.Nautilus",
+      "thunderbird",
+      "spotify",
+      "steam",
+      "discord",
       "io.github.alainm23.planify"
     ],
     "pinnedStatic": false,

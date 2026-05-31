@@ -6,13 +6,13 @@
 let
   tpack = pkgs.buildGoModule {
     pname = "tpack";
-    version = "0.8.2";
+    version = "0.9.1";
 
     src = pkgs.fetchFromGitHub {
       owner = "tmuxpack";
       repo = "tpack";
-      rev = "main";
-      hash = "sha256-LeXMFwy8IsOnG6W0x1Cu1EDHuNPIIyDQkjqfRBZEgFk=";
+      rev = "8a98967c5880e882f8f2a858f8ef25e5425005e6";
+      hash = "sha256-ay+OyRHJq8MKHF0g3WlsNLQ63pysQk53p6AdYzTp638=";
     };
 
     vendorHash = "sha256-UJI/51ZXgslDKTBl8QZ9oq3irwzw7kabn+qLVRR9kkk=";
@@ -31,16 +31,16 @@ let
 
   tmux-snaglord = pkgs.rustPlatform.buildRustPackage {
     pname = "tmux-snaglord";
-    version = "0.1.5";
+    version = "0.1.7";
 
     src = pkgs.fetchFromGitHub {
       owner = "raine";
       repo = "tmux-snaglord";
-      rev = "main";
-      hash = "sha256-/Cr0cQF45FAh6kNA/qtCRu28ez/iXzdjRgqWRQst7xE=";
+      rev = "65550a9e6df93a8457ed36240f33a9cd78f683c3";
+      hash = "sha256-kWlGvUmYBXbHnVohyWxV9oW5FCXd0HgdD/E9wlHfI4A=";
     };
 
-    cargoHash = "sha256-3GASZJEaF14ZSM8w4BQEi/jCBxfAevsFeFBayKFnoaM=";
+    cargoHash = "sha256-QtW83eJ7B63rbgoZAbdmdMLlWm27uT4GfoFo7leFV20=";
   };
 
   xre = pkgs.rustPlatform.buildRustPackage {

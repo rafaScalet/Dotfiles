@@ -19,6 +19,8 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
 
+    initrd.systemd.enable = true;
+
     plymouth.enable = true;
   };
 
@@ -67,6 +69,8 @@
 
   services.upower.enable = true;
 
+  services.ratbagd.enable = true;
+
   services.power-profiles-daemon.enable = true;
 
   users.users.scalet = {
@@ -90,9 +94,15 @@
     enableSSHSupport = true;
   };
 
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 16 * 1024;
+    }
+  ];
+
   environment.systemPackages = with pkgs; [
     wev
-    kitty
     brave
     evtest
     wl-clipboard
@@ -110,7 +120,20 @@
     resources
     cliphist
     nixd
+    piper
+    file-roller
+    ouch
+    jq
+    dasel
+    yq-go
   ];
+
+  virtualisation = {
+    podman = {
+      enable = true;
+      dockerCompat = true;
+    };
+  };
 
   hardware.bluetooth.enable = true;
 

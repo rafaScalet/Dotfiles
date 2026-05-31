@@ -55,6 +55,7 @@ fish_indicator = "󰻴"
 bash_indicator = ""
 nu_indicator = "󰟆"
 zsh_indicator = ""
+xonsh_indicator = ""
 cmd_indicator = ""
 powershell_indicator = ""
 
