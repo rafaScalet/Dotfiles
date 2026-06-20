@@ -14,6 +14,7 @@
   };
 
   catppuccin = {
+    enable = true;
     accent = "lavender";
     flavor = "mocha";
     tty.enable = true;

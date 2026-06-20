@@ -10,7 +10,7 @@ let
       owner = "dotnet";
       repo = "install-scripts";
       rev = "e8d5b1aed574e06d8e0bbdd5270e566d804493a8";
-      sha256 = "sha256-Vv30H4+0SVoXObzL8uIXNwWZh8FLB14mQfbGryWxIAM=";
+      sha256 = "sha256-WBvvwyTdKZ331Pf+LaKjjtWBdsDplTDa05ygl/uYrx0=";
     };
 
     installPhase = ''

@@ -1,6 +1,6 @@
 binds {
-    Mod+1 hotkey-overlay-title="Focus on Terminal: Kitty" {
-        spawn-sh "nirius focus-or-spawn --app-id kitty kitty"
+    Mod+1 hotkey-overlay-title="Focus on Terminal: Foot" {
+        spawn-sh "nirius focus-or-spawn --app-id foot foot"
     }
     Mod+2 hotkey-overlay-title="Focus on Browser: Brave" {
         spawn-sh "nirius focus-or-spawn --app-id brave-browser brave"
@@ -27,3 +27,4 @@ binds {
         spawn-sh "nirius focus-or-spawn --app-id planify io.github.alainm23.planify"
     }
 }
+
